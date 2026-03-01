@@ -1,0 +1,24 @@
+﻿{
+   "manifest_version": 3,
+   "name": "Studocu Getter",
+   "version": "2.0",
+   "description": "Get Studocu PDFs for free",
+   "permissions": ["activeTab", "downloads"],
+   "host_permissions": ["https://www.studocu.com/*"],
+   "action": {
+      "default_popup": "popup.html",
+      "default_title": "Get PDF"
+   },
+   "icons": {
+      "16": "assets/images/favicon.ico",
+      "32": "assets/images/favicon.ico",
+      "48": "assets/images/icon-192.png",
+      "128": "assets/images/icon-512.png"
+   },
+   "content_scripts": [
+      {
+         "matches": ["https://www.studocu.com/*/document/*"],
+         "js": ["src/content.js"]
+      }
+   ]
+}

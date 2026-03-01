@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width,initial-scale=1" />
+      <title>Studocu Getter</title>
+      <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+
+      <style>
+         @font-face {
+            font-family: "Space Grotesk";
+            src: url("assets/fonts/SpaceGrotesk-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+         }
+         @font-face {
+            font-family: "Space Grotesk";
+            src: url("assets/fonts/SpaceGrotesk-Medium.woff2") format("woff2");
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+         }
+         @font-face {
+            font-family: "Space Grotesk";
+            src: url("assets/fonts/SpaceGrotesk-Bold.woff2") format("woff2");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+         }
+         :root {
+            --bg: #000000;
+            --card: #111111;
+            --accent: #7c3aed;
+            --text: #e6e6e6;
+            --muted: #888888;
+            --border: #ffffff;
+         }
+
+         html,
+         body {
+            margin: 0;
+            padding: 0;
+            font-family: "Space Grotesk", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            width: 360px;
+         }
+
+         * {
+            font-family: "Space Grotesk", sans-serif !important;
+         }
+
+         .wrap {
+            padding: 16px;
+            box-sizing: border-box;
+            background: #33235232;
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 12px;
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+         }
+
+         /* Header */
+         .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            user-select: none;
+            pointer-events: none;
+         }
+
+         .logo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 4px;
+            user-select: none;
+            pointer-events: none;
+            overflow: hidden;
+         }
+
+         .logo img {
+            width: 100%;
+            height: 100%;
+         }
+
+         h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700;
+            user-select: none;
+            pointer-events: none;
+         }
+
+         p.sub {
+            font-size: 12px;
+            margin: 0;
+
+            user-select: none;
+            pointer-events: none;
+         }
+
+         /* Card */
+         .card {
+            margin-top: 16px;
+            background: #332352;
+            border-radius: 4px;
+            padding: 16px;
+            user-select: none;
+            border: 2px solid #ffffff;
+         }
+
+         .status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            pointer-events: none;
+         }
+
+         .status .text {
+            font-weight: 500;
+            font-size: 14px;
+            user-select: none;
+            pointer-events: none;
+         }
+
+         button.primary {
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            background: var(--accent);
+            /* border: 3px solid var(--border); */
+            border: 2px solid black;
+            border-radius: 4px;
+            box-shadow: 4px -4px 0px rgba(0, 0, 0);
+            cursor: pointer;
+            transition: 0.1s ease, background 0.1s ease;
+            transform: translate(-2px, 2px);
+         }
+
+         button.primary:hover {
+            box-shadow: 0px 0px 0px rgba(0, 0, 0);
+            transform: translate(0px, 0px);
+         }
+
+         button.primary:active {
+            transform: translate(2px, 2px);
+            background: #3a31d8; /* slightly darker purple */
+         }
+
+         /* Progress */
+         .progress {
+            margin-top: 16px;
+            height: 12px;
+            background: var(--bg);
+            border-radius: 0;
+            overflow: hidden;
+            user-select: none;
+            pointer-events: none;
+         }
+
+         .progress > i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 260ms ease;
+         }
+
+         .details {
+            margin-top: 12px;
+            font-size: 12px;
+
+            user-select: none;
+            pointer-events: none;
+         }
+
+         .footer {
+            margin-top: 20px;
+            font-size: 11px;
+            text-align: center;
+            pointer-events: none;
+         }
+
+         .footer {
+            margin-top: 20px;
+            font-size: 11px;
+
+            text-align: center;
+         }
+
+         .footer .author {
+            font-weight: 700;
+            background: linear-gradient(
+               270deg,
+               #7c3aed,
+               #e879f9,
+               #a855f7,
+               #7c3aed
+            );
+            background-size: 600% 600%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: gradient-sweep 4s ease infinite;
+            text-decoration: none;
+         }
+
+         .footer .author:hover {
+            filter: brightness(1.2);
+         }
+
+         @keyframes gradient-sweep {
+            0% {
+               background-position: 0% 50%;
+            }
+            50% {
+               background-position: 100% 50%;
+            }
+            100% {
+               background-position: 0% 50%;
+            }
+         }
+      </style>
+   </head>
+
+   <body>
+      <div class="wrap">
+         <div class="header">
+            <div class="logo" aria-hidden="true">
+               <img src="assets/images/icon-512.png" />
+            </div>
+            <div>
+               <h1>Studocu Getter</h1>
+               <p class="sub">Extract & save document pages</p>
+            </div>
+         </div>
+
+         <div class="card" role="region" aria-label="controls">
+            <div class="status">
+               <div class="text" id="status">Ready</div>
+            </div>
+
+            <button id="downloadBtn" class="primary">Get this PDF</button>
+
+            <div class="progress" id="progressContainer" style="display: none">
+               <i id="progressBar"></i>
+            </div>
+
+            <div class="details" id="progressText"></div>
+            <div class="details" id="methodText"></div>
+         </div>
+
+         <div class="footer">
+            Made for rapid studying —
+            <a href="https://github.com/its2ape" target="_blank" class="author"
+               >its2ape</a
+            >
+         </div>
+      </div>
+
+      <script src="src/pdf-generator.js"></script>
+      <script src="src/popup.js"></script>
+   </body>
+</html>
